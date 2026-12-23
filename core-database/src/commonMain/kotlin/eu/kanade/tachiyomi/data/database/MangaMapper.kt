@@ -138,7 +138,8 @@ fun mapMangaChapter(
     sourceOrder: Long,
     dateFetch: Long,
     dateUpload: Long,
-    chapterMemo: ByteArray
+    chapterMemo: ByteArray,
+    chapterHidden: Long
 ): MangaChapter {
     val manga =
         mapManga(
@@ -149,7 +150,7 @@ fun mapMangaChapter(
     val chapter =
         mapChapter(
             chapterId, chapterMangaId, chapterUrl, chapterName, scanlator, read, bookmark,
-            lastPageRead, chapterNumber, sourceOrder, dateFetch, dateUpload, chapterMemo
+            lastPageRead, chapterNumber, sourceOrder, dateFetch, dateUpload, chapterMemo, chapterHidden
         )
     manga.id = chapter.manga_id
     return MangaChapter(manga, chapter)
@@ -190,6 +191,7 @@ fun mapMangaChapterHistory(
     dateFetch: Long,
     dateUpload: Long,
     chapterMemo: ByteArray,
+    chapterHidden: Long,
     historyId: Long,
     historyChapterId: Long,
     historyLastRead: Long?,
@@ -201,7 +203,7 @@ fun mapMangaChapterHistory(
             thumbnailUrl, favorite, lastUpdate, initialized, viewer, chapterFlags,
             coverLastModified, dateAdded, updateStrategy, mangaMemo,
             chapterId, chapterMangaId, chapterUrl, chapterName, scanlator, read, bookmark,
-            lastPageRead, chapterNumber, sourceOrder, dateFetch, dateUpload, chapterMemo
+            lastPageRead, chapterNumber, sourceOrder, dateFetch, dateUpload, chapterMemo, chapterHidden
         )
     val history = mapHistory(historyId, historyChapterId, historyLastRead, historyTimeRead)
     return MangaChapterHistory(mangaChapter.manga, mangaChapter.chapter, history)
