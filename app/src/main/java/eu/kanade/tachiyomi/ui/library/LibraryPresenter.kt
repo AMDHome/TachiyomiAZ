@@ -343,7 +343,7 @@ class LibraryPresenter(
             launchIO {
                 val chapters =
                     db.getChapters(manga)
-                        .filter { !it.read }
+                        .filter { !it.read && !it.chapter_hidden }
 
                 downloadManager.downloadChapters(manga, chapters)
             }
@@ -547,7 +547,7 @@ class LibraryPresenter(
 
     /** Returns first unread chapter of a manga */
     fun getFirstUnread(manga: Manga): Chapter? {
-        val chapters = db.getChapters(manga)
+        val chapters = db.getChapters(manga).filterNot { it.chapter_hidden }
         return if (manga.source == EH_SOURCE_ID || manga.source == EXH_SOURCE_ID) {
             val chapter = chapters.sortedBy { it.source_order }.getOrNull(0)
             if (chapter?.read == false) chapter else null
