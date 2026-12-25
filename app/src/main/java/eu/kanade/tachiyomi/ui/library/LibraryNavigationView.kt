@@ -84,11 +84,13 @@ constructor(context: Context, attrs: AttributeSet? = null) :
 
         private val lewd = Item.TriStateGroup(R.string.lewd, this)
 
+        private val hidden = Item.TriStateGroup(R.string.chapter_hidden, this)
+
         override val items = (
             if (Injekt.get<TrackManager>().hasLoggedServices()) {
-                listOf(downloaded, unread, completed, tracked, lewd)
+                listOf(downloaded, unread, completed, tracked, lewd, hidden)
             } else {
-                listOf(downloaded, unread, completed, lewd)
+                listOf(downloaded, unread, completed, lewd, hidden)
             }
             )
 
@@ -106,6 +108,7 @@ constructor(context: Context, attrs: AttributeSet? = null) :
                 tracked.state = STATE_IGNORE
             }
             lewd.state = preferences.filterLewd().get()
+            hidden.state = preferences.filterHidden().get()
         }
 
         override fun onItemClicked(item: Item) { // j2k changes
@@ -123,6 +126,7 @@ constructor(context: Context, attrs: AttributeSet? = null) :
                 completed -> preferences.filterCompleted().set(item.state)
                 tracked -> preferences.filterTracked().set(item.state)
                 lewd -> preferences.filterLewd().set(item.state)
+                hidden -> preferences.filterHidden().set(item.state)
                 else -> {}
             }
 

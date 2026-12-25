@@ -142,6 +142,7 @@ class LibraryPresenter(
         val filterCompleted = preferences.filterCompleted().get()
         val filterTracked = preferences.filterTracked().get()
         val filterLewd = preferences.filterLewd().get()
+        val filterHidden = preferences.filterHidden().get()
 
         // Which entries survive is LibraryFilterSort in :core-domain, so this app and the iOS one
         // filter the same library the same way. What stays here is what is not portable: counting
@@ -153,6 +154,7 @@ class LibraryPresenter(
                 filterCompleted = filterCompleted,
                 filterTracked = filterTracked,
                 filterLewd = filterLewd,
+                filterHidden = filterHidden,
                 filterDownloaded = filterDownloaded,
                 downloadedOnly = filterDownloadedOnly,
                 isDownloaded = {

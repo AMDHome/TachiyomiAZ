@@ -251,6 +251,8 @@ class PreferencesHelper(val context: Context) : DownloadPreferences {
 
     fun filterLewd() = flowPrefs.getInt(Keys.filterLewd, 0)
 
+    fun filterHidden() = flowPrefs.getInt(Keys.filterHidden, 0)
+
     fun librarySortingMode() = flowPrefs.getInt(Keys.librarySortingMode, 0)
 
     fun librarySortingAscending() = flowPrefs.getBoolean(Keys.librarySortingAscending, true)

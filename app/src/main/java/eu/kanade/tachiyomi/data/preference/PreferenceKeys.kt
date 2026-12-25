@@ -133,6 +133,8 @@ object PreferenceKeys {
 
     const val filterLewd = "pref_filter_lewd_key"
 
+    const val filterHidden = "pref_filter_hidden_key"
+
     const val librarySortingMode = "library_sorting_mode"
 
     const val librarySortingAscending = "library_sorting_ascending"

@@ -73,6 +73,7 @@ fun mapLibraryManga(
     memo: ByteArray,
     unread: Long,
     readCount: Long,
+    hiddenCount: Long,
     category: Long
 ): LibraryManga =
     LibraryManga().also {
@@ -97,6 +98,7 @@ fun mapLibraryManga(
         it.memo = memoColumnAdapter.decode(memo)
         it.unread = unread.toInt()
         it.read = readCount.toInt()
+        it.hidden = hiddenCount.toInt()
         it.category = category.toInt()
     }
 
