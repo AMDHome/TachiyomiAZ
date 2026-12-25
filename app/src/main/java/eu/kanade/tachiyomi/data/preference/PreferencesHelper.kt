@@ -93,6 +93,8 @@ class PreferencesHelper(val context: Context) : DownloadPreferences {
 
     fun pageTransitions() = flowPrefs.getBoolean(Keys.enableTransitions, true)
 
+    fun updatesShowHidden() = flowPrefs.getBoolean(Keys.updatesShowHidden, false)
+
     fun doubleTapAnimSpeed() = flowPrefs.getInt(Keys.doubleTapAnimationSpeed, 500)
 
     fun showPageNumber() = flowPrefs.getBoolean(Keys.showPageNumber, true)

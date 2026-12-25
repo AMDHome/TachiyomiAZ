@@ -288,4 +288,6 @@ object PreferenceKeys {
     const val defaultUserAgent = "default_user_agent"
 
     const val disallowNonAsciiFilenames = "disallow_non_ascii_filenames"
+
+    const val updatesShowHidden = "updates_show_hidden"
 }

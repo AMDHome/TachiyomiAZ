@@ -103,5 +103,4 @@ JOIN chapters ON mangas._id = chapters.manga_id
 WHERE mangas.favorite = 1
 AND chapters.date_upload > ?
 AND chapters.date_fetch > mangas.date_added
-AND chapters.chapter_hidden = 0
 ORDER BY chapters.date_upload DESC;
