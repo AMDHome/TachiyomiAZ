@@ -173,6 +173,8 @@ object PreferenceKeys {
 
     const val unreadBadge = "display_unread_badge"
 
+    const val hiddenBadge = "display_hidden_badge"
+
     const val skipPreMigration = "skip_pre_migration"
 
     const val alwaysShowChapterTransition = "always_show_chapter_transition"

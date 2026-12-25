@@ -221,13 +221,15 @@ constructor(context: Context, attrs: AttributeSet? = null) :
 
     inner class BadgeGroup : Group {
         private val downloadBadge = Item.CheckboxGroup(R.string.action_display_download_badge, this)
+        private val hiddenBadge = Item.CheckboxGroup(R.string.action_display_hidden_badge, this)
         private val unreadBadge = Item.CheckboxGroup(R.string.action_display_unread_badge, this)
         override val header = null
         override val footer = null
-        override val items = listOf(downloadBadge, unreadBadge)
+        override val items = listOf(downloadBadge, unreadBadge, hiddenBadge)
 
         override fun initModels() {
             downloadBadge.checked = preferences.downloadBadge().get()
+            hiddenBadge.checked = preferences.hiddenBadge().get()
             unreadBadge.checked = preferences.unreadBadge().get()
         }
 
@@ -236,6 +238,7 @@ constructor(context: Context, attrs: AttributeSet? = null) :
             item.checked = !item.checked
             when (item) {
                 downloadBadge -> preferences.downloadBadge().set((item.checked))
+                hiddenBadge -> preferences.hiddenBadge().set((item.checked))
                 unreadBadge -> preferences.unreadBadge().set((item.checked))
                 else -> {}
             }

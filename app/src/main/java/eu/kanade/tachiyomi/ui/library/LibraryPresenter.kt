@@ -180,6 +180,7 @@ class LibraryPresenter(
      */
     private fun setBadges(map: LibraryMap) {
         val showDownloadBadges = preferences.downloadBadge().get()
+        val showHiddenBadges = preferences.hiddenBadge().get()
         val showUnreadBadges = preferences.unreadBadge().get()
         val startReadingButton = preferences.startReadingButton().get()
 
@@ -190,6 +191,14 @@ class LibraryPresenter(
                         downloadManager.getDownloadCount(item.manga)
                     } else {
                         // Unset download count if not enabled
+                        -1
+                    }
+
+                item.hiddenCount =
+                    if (showHiddenBadges) {
+                        item.manga.hidden
+                    } else {
+                        // Unset hidden count if not enabled
                         -1
                     }
 

@@ -240,6 +240,8 @@ class PreferencesHelper(val context: Context) : DownloadPreferences {
 
     fun unreadBadge() = flowPrefs.getBoolean(Keys.unreadBadge, true)
 
+    fun hiddenBadge() = flowPrefs.getBoolean(Keys.hiddenBadge, false)
+
     // J2K converted from boolean to integer
     fun filterDownloaded() = flowPrefs.getInt(Keys.filterDownloaded, 0)
 
