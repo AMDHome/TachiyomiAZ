@@ -487,7 +487,7 @@ class ChaptersController :
             menu.findItem(R.id.action_mark_as_read)?.isVisible = chapters.any { !it.chapter.read }
             menu.findItem(R.id.action_mark_as_unread)?.isVisible = chapters.all { it.chapter.read }
             menu.findItem(R.id.action_hide)?.isVisible = chapters.any { !it.chapter.chapter_hidden }
-            menu.findItem(R.id.action_unhide)?.isVisible = chapters.all { it.chapter.chapter_hidden }
+            menu.findItem(R.id.action_unhide)?.isVisible = chapters.any { it.chapter.chapter_hidden }
             menu.findItem(R.id.action_remove_page_cache)?.isVisible = true
 
             // Hide FAB to avoid interfering with the bottom action toolbar
