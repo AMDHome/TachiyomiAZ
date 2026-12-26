@@ -42,6 +42,8 @@
     <string name="action_filter_unread">Unread</string>
     <string name="action_filter_read">Read</string>
     <string name="action_filter_empty">Remove filter</string>
+    <string name="action_show_hidden_chapters">Show hidden chapters</string>
+    <string name="action_hide_hidden_chapters">Hide hidden chapters</string>
     <string name="action_sort_alpha">Alphabetically</string>
     <string name="action_sort_enabled">Enabled</string>
     <string name="action_sort_total">Total chapters</string>

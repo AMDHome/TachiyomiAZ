@@ -130,7 +130,8 @@ class UpdatesController :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_show_hidden -> {
-                presenter.preferences.updatesShowHidden().set(!item.isChecked)
+                val showHidden = presenter.preferences.updatesShowHidden()
+                showHidden.set(!showHidden.get())
                 activity?.invalidateOptionsMenu()
             }
             R.id.action_update_library -> updateLibrary()
@@ -144,6 +145,7 @@ class UpdatesController :
         menu.findItem(R.id.action_show_hidden)
             .setChecked(showHidden)
             .setIcon(if (showHidden) R.drawable.ic_visibility_outline_24dp else R.drawable.ic_visibility_off_outline_24dp)
+            .setTitle(if (showHidden) R.string.action_hide_hidden_chapters else R.string.action_show_hidden_chapters)
     }
 
     private fun updateLibrary() {
